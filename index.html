@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Your Name] — Photography</title>
+  <meta name="description" content="Portrait, wedding and event photography by [Your Name].">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== NAV ========== -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark">Your Name</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="portraits.html">Portraits</a></li>
+        <li><a href="weddings.html">Weddings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ========== SLIDESHOW ========== -->
+  <section class="slideshow" aria-label="Featured work">
+    <!-- Replace these picsum.photos URLs with your own images.
+         Recommended size: 2000px wide, landscape orientation. -->
+
+    <div class="slide active">
+      <img src="https://picsum.photos/id/1027/2000/1300" alt="">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1025/2000/1300" alt="">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/64/2000/1300" alt="">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1011/2000/1300" alt="">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/177/2000/1300" alt="">
+    </div>
+    <div class="slide">
+      <img src="https://picsum.photos/id/1015/2000/1300" alt="">
+    </div>
+
+    <div class="slide-counter">
+      <span id="current-slide">01</span> / <span id="total-slides">06</span>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    © Your Name · 2026
+  </footer>
+
+  <script>
+    // ----- Slideshow -----
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('current-slide');
+    const total = document.getElementById('total-slides');
+    let current = 0;
+
+    total.textContent = String(slides.length).padStart(2, '0');
+
+    function advance() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+      counter.textContent = String(current + 1).padStart(2, '0');
+    }
+
+    setInterval(advance, 5000);
+
+    // Click to advance manually
+    document.querySelector('.slideshow').addEventListener('click', advance);
+
+    // ----- Mobile nav toggle -----
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

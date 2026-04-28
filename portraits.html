@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portraits — [Your Name]</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark">Your Name</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="portraits.html" class="active">Portraits</a></li>
+        <li><a href="weddings.html">Weddings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-title">Portraits</h1>
+    <p class="page-subtitle">Selected work · 2024–2026</p>
+  </header>
+
+  <!-- ========== GALLERY ==========
+       Replace picsum URLs with your own images.
+       Mix of vertical and horizontal works best in masonry layout. -->
+  <section class="gallery">
+    <figure><img src="https://picsum.photos/id/64/800/1200"  alt=""></figure>
+    <figure><img src="https://picsum.photos/id/91/800/1000"  alt=""></figure>
+    <figure><img src="https://picsum.photos/id/177/800/1100" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/338/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/342/800/1000" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/433/800/1300" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/65/800/1100"  alt=""></figure>
+    <figure><img src="https://picsum.photos/id/287/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/354/800/1000" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/823/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/836/800/1100" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1062/800/1200" alt=""></figure>
+  </section>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close">close</button>
+    <img src="" alt="">
+  </div>
+
+  <footer class="site-footer">
+    © Your Name · 2026
+  </footer>
+
+  <script>
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = lightbox.querySelector('img');
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src.replace('/800/', '/1600/'); // higher-res version
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    // Mobile nav
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>

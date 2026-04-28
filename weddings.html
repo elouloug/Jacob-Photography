@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weddings — [Your Name]</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="wordmark">Your Name</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="portraits.html">Portraits</a></li>
+        <li><a href="weddings.html" class="active">Weddings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1 class="page-title">Weddings &amp; Events</h1>
+    <p class="page-subtitle">Selected celebrations · 2024–2026</p>
+  </header>
+
+  <section class="gallery">
+    <figure><img src="https://picsum.photos/id/1062/800/1100" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1015/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1025/800/1000" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1043/800/1300" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1027/800/1100" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/996/800/1200"  alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1019/800/1000" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1011/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1059/800/1100" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/1080/800/1200" alt=""></figure>
+    <figure><img src="https://picsum.photos/id/110/800/1000"  alt=""></figure>
+    <figure><img src="https://picsum.photos/id/231/800/1100"  alt=""></figure>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close">close</button>
+    <img src="" alt="">
+  </div>
+
+  <footer class="site-footer">
+    © Your Name · 2026
+  </footer>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = lightbox.querySelector('img');
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src.replace('/800/', '/1600/');
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    const toggle = document.querySelector('.nav-toggle');
+    const links = document.querySelector('.nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+  </script>
+</body>
+</html>
